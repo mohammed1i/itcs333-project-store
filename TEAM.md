@@ -3,8 +3,8 @@
 ## Members & module allocation
 | Student ID | Name | Module(s) owned |
 |---|---|---|
-| 202208960 |  | m1_auth |
-| 20XXXXXX |  | m2_catalog |
+| 202208960 | Mohammed Ebrahim Alrashed | m1_auth |
+| 202400868 | Khalid Waleed | m2_catalog |
 | 202407272 | Ahmed Mohammed | m3_cart |
 | 20XXXXXX |  | m4_orders |
 | 20XXXXXX |  | m5_admin |
