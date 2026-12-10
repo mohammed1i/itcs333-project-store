@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalog | Campus Marketplace</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #172334;
+            background: #f5f7fa;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 2px solid #1a4f8a;
+            padding: 20px 5%;
+        }
+
+        header h1 {
+            margin: 0 0 12px;
+        }
+
+        a {
+            color: #1a4f8a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: end;
+            margin: 20px 0;
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+        }
+
+        input, select, button {
+            font: inherit;
+            padding: 10px;
+            border: 1px solid #aab5c2;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1a4f8a;
+            color: white;
+            cursor: pointer;
+        }
+
+        #catalog-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card, #details {
+            background: white;
+            border: 1px solid #d4dce5;
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        #details {
+            margin: 20px 0;
+        }
+
+        #error-banner {
+            display: none;
+            padding: 12px;
+            background: #fdecea;
+            color: #a21c1c;
+            border: 1px solid #e9b7b7;
+            border-radius: 5px;
+        }
+    </style>
+
+    <script defer src="/app.js"></script>
+    <script defer src="catalog.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Campus Marketplace</h1>
+
+        <nav>
+            <a href="/">Home</a> / Catalog
+        </nav>
+    </header>
+
+    <main>
+        <h2>Product Catalog</h2>
+
+        <div id="error-banner" role="alert"></div>
+
+        <form id="filters">
+
+            <label>
+                Search products
+                <input id="search" type="search" placeholder="Product name">
+            </label>
+
+            <label>
+                Category
+                <select id="category">
+                    <option value="">All categories</option>
+                </select>
+            </label>
+
+            <button type="submit">Search</button>
+            <button type="reset">Clear</button>
+
+        </form>
+
+        <p id="status" role="status"></p>
+
+        <section id="details" hidden aria-label="Product details">
+        </section>
+
+        <section id="catalog-products" aria-label="Products">
+        </section>
+
+    </main>
+
+</body>
+</html>
