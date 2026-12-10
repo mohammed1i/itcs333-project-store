@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Cart — Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #222; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; display: flex;
+      align-items: center; justify-content: space-between; }
+    header a { color: #1a4f8a; text-decoration: none; margin-left: 16px; }
+    main { padding: 24px; max-width: 900px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+    .notice { background: #eef4fb; border: 1px solid #c9dcf2; padding: 10px 14px;
+      border-radius: 4px; margin: 12px 0; display: none; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #ddd; }
+    th { background: #f5f7fa; }
+    td.num, th.num { text-align: right; }
+    input[type=number] { width: 64px; padding: 4px; }
+    button { padding: 6px 12px; border: 1px solid #1a4f8a; background: #fff;
+      color: #1a4f8a; border-radius: 4px; cursor: pointer; }
+    button.primary { background: #1a4f8a; color: #fff; }
+    button.danger { border-color: #b71c1c; color: #b71c1c; }
+    button:disabled { opacity: .5; cursor: default; }
+    .total-row { display: flex; justify-content: space-between; align-items: center;
+      font-size: 1.2em; margin-top: 8px; }
+    .add-box { border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-top: 24px; }
+    .add-box select { padding: 4px; min-width: 220px; }
+    .empty { color: #666; font-style: italic; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Cart</h1>
+    <nav><a href="/index.html">Products</a><a href="/cart/index.html">Cart</a></nav>
+  </header>
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <div id="notice" class="notice" role="status"></div>
+
+    <section id="cart-section">
+      <table id="cart-table" hidden>
+        <thead>
+          <tr><th>Product</th><th class="num">Unit price</th><th>Qty</th>
+              <th class="num">Subtotal</th><th></th></tr>
+        </thead>
+        <tbody id="cart-body"></tbody>
+      </table>
+      <p id="cart-empty" class="empty" hidden>Your cart is empty.</p>
+      <div class="total-row">
+        <span>Total: <strong id="cart-total">$0.00</strong></span>
+        <button id="checkout-btn" class="primary" disabled>Checkout</button>
+      </div>
+    </section>
+
+    <section class="add-box">
+      <h3>Add a product</h3>
+      <form id="add-form">
+        <select id="add-product" required></select>
+        <input id="add-qty" type="number" min="1" value="1" required>
+        <button type="submit" class="primary">Add to cart</button>
+      </form>
+    </section>
+  </main>
+  <!-- shared shell: showBanner(), apiFetch(), escapeHtml() -->
+  <script src="/app.js"></script>
+  <script src="/cart/cart.js"></script>
+</body>
+</html>
