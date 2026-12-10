@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        #error-banner {
+            display: none;
+            color: red;
+            background: #fdecea;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Campus Marketplace</h1>
+
+    <a href="../index.html">Home</a>
+
+    <div id="error-banner" role="alert"></div>
+
+    <h2>Register</h2>
+
+    <form id="registerForm">
+        <input type="text" id="registerUsername"
+            placeholder="Username" required>
+
+        <input type="password" id="registerPassword"
+            placeholder="Password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <input type="text" id="loginUsername"
+            placeholder="Username" required>
+
+        <input type="password" id="loginPassword"
+            placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <h2>My Account</h2>
+
+    <p id="userInfo">Not logged in</p>
+
+    <button id="logoutButton">Logout</button>
+
+    <p id="message"></p>
+
+    <script src="../app.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>
